@@ -195,11 +195,12 @@
           <h2 id="projects-title">Selected work</h2>
         </div>
         <div class="projects-grid">
-          <article class="project-card">
+          <article class="project-card" data-repo="AMS-561-Project">
             <div class="project-thumb">
               <img src="assets/img/lincoln-tunnel-west-north-tube.png" alt="Line chart of average daily speed in the Lincoln Tunnel westbound north tube, March 2024 to May 2025, rising after January 2025." loading="lazy" width="790" height="390">
             </div>
             <div class="project-body">
+              <p class="repo-updated" data-repo-updated hidden></p>
               <h3><a href="projects/congestion-pricing.html">NYC Congestion Pricing: What Changed on the Roads?</a></h3>
               <p>Combined five MTA and NYC DOT datasets to see how traffic and transit shifted around NYC's January 2025 congestion-pricing launch. Built daily speed trends for 9 bridge-approach road segments and an interactive day-by-day speed map.</p>
               <ul class="tags" aria-label="Tools">
@@ -237,6 +238,20 @@
             </div>
           </article>
         </div>
+
+        <!-- Filled in by assets/js/main.js from GitHub: every public repo
+             tagged with the "portfolio" topic. Stays hidden if there are none. -->
+        <div class="repo-section" data-github-repos hidden>
+          <h3 class="repo-section-title">More on GitHub</h3>
+          <div class="repo-grid" data-github-repos-list></div>
+        </div>
+
+        <p class="all-repos">
+          <a href="https://github.com/jjiang0611?tab=repositories" target="_blank" rel="noopener">
+            See all my repositories on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </p>
       </div>
     </section>
 
