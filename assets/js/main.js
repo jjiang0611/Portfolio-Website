@@ -1,6 +1,35 @@
 (function () {
   "use strict";
 
+  // Visitor analytics with GoatCounter (no cookies, no personal data).
+  // Put the code from your GoatCounter account here, e.g. "jackyjiang" for
+  // jackyjiang.goatcounter.com. Leave it empty to turn analytics off.
+  var GOATCOUNTER_CODE = "";
+
+  var analyticsOn = /^[a-z0-9-]+$/i.test(GOATCOUNTER_CODE);
+  if (analyticsOn) {
+    window.goatcounter = { endpoint: "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count", no_events: true };
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(gc);
+
+    // Count clicks on links marked data-track="<name>", including repo cards
+    // added later. Totals only; nothing identifies who clicked.
+    var trackClick = function (e) {
+      if (e.type === "auxclick" && e.button !== 1) return; // middle click only
+      var link = e.target.closest && e.target.closest("[data-track]");
+      if (!link || !window.goatcounter.count) return;
+      var name = link.getAttribute("data-track");
+      window.goatcounter.count({ path: name, title: name, event: true });
+    };
+    document.addEventListener("click", trackClick);
+    document.addEventListener("auxclick", trackClick);
+  }
+  document.querySelectorAll("[data-analytics-note]").forEach(function (note) {
+    note.hidden = !analyticsOn;
+  });
+
   var nav = document.querySelector(".nav");
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("nav-links");
@@ -123,6 +152,7 @@
     link.href = repo.html_url;
     link.target = "_blank";
     link.rel = "noopener";
+    link.setAttribute("data-track", "repo-" + repo.name);
     h3.appendChild(link);
     body.appendChild(h3);
 
