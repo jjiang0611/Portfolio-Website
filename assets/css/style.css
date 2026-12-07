@@ -564,6 +564,71 @@ p {
   transform: translateX(3px);
 }
 
+/* Live from GitHub: "Updated" dates and the repo cards under the projects */
+
+.repo-updated {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.repo-section {
+  margin-top: 48px;
+}
+
+.repo-section-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.repo-card .project-body {
+  padding: 22px;
+}
+
+.repo-card .project-body h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.repo-card .project-body p:not(.repo-updated) {
+  font-size: 15px;
+}
+
+.repo-card .read-more {
+  margin-top: 16px;
+}
+
+.all-repos {
+  margin: 32px 0 0;
+  text-align: center;
+}
+
+.all-repos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.all-repos a:hover {
+  text-decoration: underline;
+}
+
+.all-repos svg {
+  width: 16px;
+  height: 16px;
+}
+
 /* --- Timeline (experience / education) ----------------------------------- */
 
 .entries {

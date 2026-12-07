@@ -11,7 +11,7 @@ index.html                     Home page (hero, about, skills, projects, experie
 projects/congestion-pricing.html   Case study: NYC congestion pricing analysis
 projects/pos-system.html           Case study: point-of-sale system
 assets/css/style.css           All styles
-assets/js/main.js              Mobile menu, active nav link, resume-button check
+assets/js/main.js              Mobile menu, active nav link, resume-button check, GitHub project sync
 assets/img/                    Charts, diagram, favicon, link-preview image
 ```
 
@@ -20,6 +20,25 @@ assets/img/                    Charts, diagram, favicon, link-preview image
 The "Download resume" buttons serve **`assets/resume.pdf`**. To update it, replace that file
 and commit. (If the file is ever missing, the buttons hide themselves instead of showing a
 broken link.) The public copy leaves out the phone number.
+
+## Projects stay in sync with GitHub
+
+The Projects section reads your public repos from the GitHub API each time someone opens the
+page (cached in their browser for 10 minutes). Nothing needs rebuilding or redeploying.
+
+- **To add a project to the site:** open the repo on GitHub, click the gear next to **About**,
+  and add the topic **`portfolio`**. Its card appears under "More on GitHub" with the repo's
+  description, language, topics, and last-updated date. Remove the topic to take it off.
+- **What the card shows comes from the repo:** edit its About description and topics to change it.
+- **Featured case studies** (the two cards with pictures) are written by hand. The congestion
+  pricing card shows the date that repo was last updated. Its text and the case study pages
+  only change when you edit them here.
+- Private repos never appear: the site only sees public ones.
+- If GitHub can't be reached, the page uses the visitor's last saved copy, or else just shows
+  the hand-written cards.
+
+The username and topic are set at the top of the GitHub section in `assets/js/main.js`
+(`GITHUB_USER`, `SHOW_TOPIC`).
 
 ## Publishing on GitHub Pages
 
