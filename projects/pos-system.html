@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Point-of-Sale System Case Study | Jacky Jiang</title>
-  <meta name="description" content="Case study: a touchscreen checkout system in daily use at a convenience store, logging every sale as structured data and producing sales reports, PDF reports, and monthly backups.">
+  <meta name="description" content="Case study: a touchscreen checkout and inventory system in daily use at a convenience store, logging every sale as structured data and producing sales reports, PDF reports, and monthly backups.">
   <link rel="canonical" href="https://jjiang0611.github.io/Portfolio-Website/projects/pos-system.html">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Point-of-Sale System for a Convenience Store">
-  <meta property="og:description" content="A touchscreen checkout system in daily use at a convenience store, processing 50–100 transactions a day. It logs every sale as structured data and produces daily, weekly, and monthly sales reports.">
+  <meta property="og:description" content="A touchscreen checkout and inventory system in daily use at a convenience store, processing 50–100 transactions a day. It logs every sale as structured data, tracks stock, and produces daily, weekly, and monthly sales reports.">
   <meta property="og:url" content="https://jjiang0611.github.io/Portfolio-Website/projects/pos-system.html">
   <meta property="og:image" content="https://jjiang0611.github.io/Portfolio-Website/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -51,15 +51,24 @@
         </a>
         <p class="cs-meta">In daily use · Independent project</p>
         <h1>Point-of-Sale System for a Convenience Store</h1>
-        <p class="cs-summary">Built a touchscreen checkout system now in daily use at a convenience store, processing 50–100 transactions a day. It logs every sale as structured data and produces daily, weekly, and monthly sales reports, plus automatic monthly PDF reports and backups.</p>
+        <p class="cs-summary">Built a touchscreen checkout and inventory system now in daily use at a convenience store, processing 50–100 transactions a day. It logs every sale as structured data, tracks stock by the unit and by the case, and produces daily, weekly, and monthly sales reports, plus automatic monthly PDF reports and backups.</p>
         <ul class="tags" aria-label="Tools">
           <li class="tag">Python</li>
           <li class="tag">Tkinter</li>
           <li class="tag">JSON</li>
+          <li class="tag">CSV</li>
           <li class="tag">ReportLab</li>
+          <li class="tag">Open Food Facts API</li>
           <li class="tag">Serial</li>
           <li class="tag">ESC/POS</li>
+          <li class="tag">GitHub Actions</li>
         </ul>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://github.com/jjiang0611/Convenience-Store-POS" target="_blank" rel="noopener" data-track="project-pos-code">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            View code on GitHub
+          </a>
+        </div>
       </div>
     </header>
 
@@ -67,15 +76,18 @@
       <div class="container">
         <section class="cs-section" aria-labelledby="problem">
           <h2 id="problem">The problem</h2>
-          <p>A convenience store needed a simple checkout that worked with hardware it already had (a customer pole display, an Epson receipt printer, and a touchscreen laptop) and no barcode scanner.</p>
+          <p>A convenience store needed a simple checkout that worked with hardware it already had: a customer pole display, an Epson receipt printer, and a touchscreen laptop. It had to work with or without a barcode scanner, and over time it grew to keep track of the store's stock as well.</p>
         </section>
 
         <section class="cs-section" aria-labelledby="built">
           <h2 id="built">What I built</h2>
           <ul>
             <li>A touchscreen keypad interface (Tkinter) with keyboard shortcuts and automatic decimal entry (type 2-4-9 → $2.49) for faster checkout.</li>
+            <li>Three ways to ring up an item: scan its barcode, pick it from the product list, or type its price for one-off items.</li>
+            <li>Barcode scanning with a standard USB scanner. The app tells a scanner from a person by keystroke timing, and checks a new barcode's check digit to catch misreads.</li>
+            <li>New barcodes are looked up in the Open Food Facts API in the background, so the product name fills in without freezing the screen.</li>
             <li>Live totals on the customer display over a serial connection; receipts printed via ESC/POS.</li>
-            <li>Every sale saved as a structured record: transaction ID, timestamp, line items (name, price, qty), total.</li>
+            <li>Every sale saved as a structured record: transaction ID, timestamp, line items (name, price, qty, and product ID for listed products), total.</li>
           </ul>
 
           <figure class="figure">
@@ -84,19 +96,33 @@
           </figure>
         </section>
 
+        <section class="cs-section" aria-labelledby="inventory">
+          <h2 id="inventory">Inventory tracking</h2>
+          <ul>
+            <li>A product list (CSV) with barcode, price, stock count, and case size. Barcodes are optional, so loose items can be listed too.</li>
+            <li>Deliveries are entered in cases and converted to units; each sale subtracts units, and cancelling a sale puts them back.</li>
+            <li>Damaged or expired stock is removed with a reason and logged to its own file with before-and-after counts, kept separate from sales.</li>
+          </ul>
+        </section>
+
         <section class="cs-section" aria-labelledby="data-side">
           <h2 id="data-side">The data side</h2>
           <ul>
-            <li>Built-in reporting: all-time, today, this week, this month, and a month-by-month breakdown.</li>
-            <li>One-click PDF financial reports (ReportLab).</li>
-            <li>On the 1st of each month it automatically backs up the transaction log and generates a fresh report, at most once per month.</li>
-            <li>Validation that keeps reports trustworthy: malformed or hand-edited records are repaired on load, missing totals are rebuilt from line items, and sales with no usable date are counted separately instead of being silently dropped.</li>
+            <li>Built-in reporting: all-time, today, this week, and this month, plus month-by-month and week-by-week breakdowns in which periods with no sales show as zero.</li>
+            <li>One-click PDF financial reports (ReportLab) with the monthly and weekly tables.</li>
+            <li>Once a month it automatically backs up the sales log, product list, and stock-removal log and generates a PDF report, even if the register is left open overnight. A failed save is retried.</li>
+            <li>Validation that keeps reports trustworthy: malformed or hand-edited records are repaired on load, missing totals are rebuilt from line items, and sales with no usable date are counted separately instead of being silently dropped. A damaged product file is never overwritten with an empty one.</li>
           </ul>
+        </section>
+
+        <section class="cs-section" aria-labelledby="shipping">
+          <h2 id="shipping">Built and tested automatically</h2>
+          <p>A GitHub Actions workflow builds a single-file Windows program on every change, checks that everything it needs is bundled, starts it to confirm the window opens, and publishes it only if every check passes.</p>
         </section>
 
         <section class="cs-section" aria-labelledby="why">
           <h2 id="why">Why it matters</h2>
-          <p>Reports are only as good as the data behind them. This project taught me to build for data quality at the point where data is captured.</p>
+          <p>Reports are only as good as the data behind them. This project taught me to build for data quality at the point where data is captured, from checking each barcode to recording why stock left the shelf.</p>
         </section>
 
         <nav class="cs-next" aria-label="More projects">
