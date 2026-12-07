@@ -4,7 +4,7 @@
   // Visitor analytics with GoatCounter (no cookies, no personal data).
   // Put the code from your GoatCounter account here, e.g. "jackyjiang" for
   // jackyjiang.goatcounter.com. Leave it empty to turn analytics off.
-  var GOATCOUNTER_CODE = "";
+  var GOATCOUNTER_CODE = "jackyjiang";
 
   var analyticsOn = /^[a-z0-9-]+$/i.test(GOATCOUNTER_CODE);
   if (analyticsOn) {
